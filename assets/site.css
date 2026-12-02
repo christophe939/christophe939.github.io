@@ -1,0 +1,64 @@
+/* Click by Chris — site : base, animations et effets au survol
+   (la mise en page est dans chaque élément de index.html) */
+:root {
+  --head: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #0B1424; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #339BE4; outline-offset: 2px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+html { scroll-behavior: smooth; }
+@keyframes cbcUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes cbcSpin { to { transform: rotate(360deg); } }
+@keyframes cbcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes cbcMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes cbcShine { to { background-position: 200% center; } }
+@keyframes cbcPulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); } 70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+
+/* Apparition au chargement, avec un léger décalage */
+.cbc-up { animation: cbcUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.cbc-d1 { animation-delay: 0.08s; } .cbc-d2 { animation-delay: 0.16s; } .cbc-d3 { animation-delay: 0.24s; }
+.cbc-d4 { animation-delay: 0.32s; } .cbc-d5 { animation-delay: 0.4s; }
+
+/* Décor animé : anneaux du logo, flottement, bandeau défilant, texte brillant, point « disponible » */
+.cbc-spin { animation: cbcSpin 38s linear infinite; }
+.cbc-spin-rev { animation: cbcSpin 26s linear infinite reverse; }
+.cbc-float { animation: cbcFloat 6s ease-in-out infinite; }
+.cbc-float-slow { animation: cbcFloat 9s ease-in-out infinite; }
+.cbc-float-late { animation: cbcFloat 7s ease-in-out 1.2s infinite; }
+.cbc-marquee { animation: cbcMarquee 32s linear infinite; }
+.cbc-shine { background: linear-gradient(90deg, #F7D54A 0%, #FFF1A8 25%, #F7D54A 50%, #FFF1A8 75%, #F7D54A 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cbcShine 5s linear infinite; }
+.cbc-pulse { animation: cbcPulse 2s infinite; }
+
+/* Survol : cartes qui se soulèvent (couleur de bordure = --c), boutons, liens */
+.cbc-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.cbc-card:hover { transform: translateY(-6px); border-color: var(--c, #339BE4) !important; box-shadow: 0 22px 44px -18px rgba(14, 23, 38, 0.35) !important; }
+.cbc-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.cbc-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -8px rgba(247, 213, 74, 0.65); }
+.cbc-ghost { transition: transform 0.2s ease, background-color 0.2s ease; }
+.cbc-ghost:hover { transform: translateY(-2px); background-color: rgba(255, 255, 255, 0.08) !important; }
+.cbc-link { transition: color 0.2s ease; }
+.cbc-link:hover { color: #FFFFFF !important; }
+.cbc-field { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.cbc-field:focus { outline: none; border-color: #339BE4 !important; box-shadow: 0 0 0 4px rgba(51, 155, 228, 0.18); }
+
+/* Téléphone : on cache le décor qui prendrait trop de place */
+@media (max-width: 640px) {
+  .cbc-hide-sm { display: none !important; }
+  .cbc-brand-logo { width: 38px !important; height: 38px !important; }
+  .cbc-brand-name { font-size: 17px !important; }
+  .cbc-head-cta { padding: 9px 13px !important; font-size: 14px !important; }
+}
+@media (max-width: 380px) {
+  .cbc-brand-name { font-size: 16px !important; }
+  .cbc-head-cta { padding: 8px 11px !important; font-size: 13px !important; }
+}
+
+/* Respecte le réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
